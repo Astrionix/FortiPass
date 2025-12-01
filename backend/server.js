@@ -5,7 +5,11 @@ const passwordRoutes = require('./routes/passwordRoutes');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+app.use(cors({
+    origin: '*', // Allow all origins for this demo. In production, replace with specific domain.
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type']
+}));
 app.use(express.json());
 
 app.use('/api', passwordRoutes);
